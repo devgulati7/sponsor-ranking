@@ -11,6 +11,7 @@ FIELDS = ",".join([
     "OverallStatus",
     "EnrollmentCount",
     "PrimaryCompletionDate",
+    "PrimaryCompletionDateType",
     "WhyStopped",
 ])
 
