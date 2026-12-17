@@ -3,7 +3,7 @@ import urllib.parse
 import urllib.request
 
 API_URL = "https://clinicaltrials.gov/api/v2/studies"
-
+# Only the fields the ranking rules use. Add new ones here.
 FIELDS = ",".join([
     "NCTId",
     "LeadSponsorName",
@@ -33,6 +33,19 @@ def fetch_trials(condition, phase):
         if not token:
             return trials
         params["pageToken"] = token
+
+
+def count_registered_trials(sponsor_name):
+    """Return how many trials this sponsor leads, for any disease."""
+    params = {
+        "filter.advanced": f'AREA[LeadSponsorName]"{sponsor_name}"',
+        "countTotal": "true",
+        "pageSize": 1,
+        "fields": "NCTId",
+    }
+    url = API_URL + "?" + urllib.parse.urlencode(params)
+    with urllib.request.urlopen(url, timeout=30) as response:
+        return json.load(response)["totalCount"]
 
 
 if __name__ == "__main__":
